@@ -17,7 +17,7 @@ function calendarGrid(kind){
  const count=new Date(date.getFullYear(),date.getMonth()+1,0).getDate();let total=0;
  for(let day=1;day<=count;day++){
   const values=kind==='fitness'?entryFor(day):null,record=kind==='journal'?model.data[day]:null;
-  const dots=kind==='fitness'?values.map((v,i)=>v.trim()?['#e65c67','#168eae','#e0a028'][i]:null).filter(Boolean):[record?'#3c8eaa':null,record?.run?'#36a575':null,record?.weights?'#ad76d3':null,record?.alcohol?'#e0a143':null].filter(Boolean);
+  const dots=kind==='fitness'?values.map((v,i)=>v.trim()?['#e65c67','#2D6A4F','#C49A32'][i]:null).filter(Boolean):[record?'#3c8eaa':null,record?.run?'#36a575':null,record?.weights?'#ad76d3':null,record?.alcohol?'#e0a143':null].filter(Boolean);
   total+=kind==='fitness'?dots.length:Number(Boolean(record));
   const button=document.createElement('button');button.type='button';button.className='track-day';button.setAttribute('aria-label',`${fmtMonth(date)} ${day}: ${dots.length} indicators`);
   const number=document.createElement('strong');number.textContent=day;const dotsBox=document.createElement('span');dotsBox.className='track-dots';for(const color of dots){const dot=document.createElement('span');dot.className='track-dot';dot.style.backgroundColor=color;dotsBox.append(dot)}button.append(number,dotsBox);
