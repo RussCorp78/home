@@ -72,16 +72,16 @@ function openJournalDay(day){
  if(auth.currentUser?.uid!==PAUL_UID)return;
  const form=document.getElementById('journalForm'),entry=calendars.journal.data[day]||{};form.dataset.day=day;
  document.getElementById('journalDayTitle').textContent=`${day} ${fmtMonth(calendars.journal.date)}`;
- for(const id of ['weight','water'])document.getElementById('journal_'+id).value=entry[id]??'';
+ for(const id of ['weight','water','steps'])document.getElementById('journal_'+id).value=entry[id]??'';
  for(const id of ['run','weights','alcohol'])document.getElementById('journal_'+id).checked=Boolean(entry[id]);
  document.getElementById('journal_notes').value=entry.notes||'';document.getElementById('journalStatus').textContent='';document.getElementById('journalModal').classList.remove('hidden');document.getElementById('journal_weight').focus();
 }
 async function saveJournal(event){
  event.preventDefault();const day=Number(event.currentTarget.dataset.day);if(!day||auth.currentUser?.uid!==PAUL_UID)return;
- const w=document.getElementById('journal_weight').value,water=document.getElementById('journal_water').value;
- const entry={weight:w===''?null:Number(w),water:water===''?null:Number(water),run:document.getElementById('journal_run').checked,weights:document.getElementById('journal_weights').checked,alcohol:document.getElementById('journal_alcohol').checked,notes:document.getElementById('journal_notes').value.trim()};
+ const w=document.getElementById('journal_weight').value,       water=document.getElementById('journal_water').value,       steps=document.getElementById('journal_steps').value;
+ const entry={weight:w===''?null:Number(w),water:water===''?null:Number(water),steps:steps===''?null:Number(steps),run:document.getElementById('journal_run').checked,weights:document.getElementById('journal_weights').checked,alcohol:document.getElementById('journal_alcohol').checked,notes:document.getElementById('journal_notes').value.trim()};
  if((w!==''&&(entry.weight<0||entry.weight>500))||(water!==''&&(entry.water<0||entry.water>30))){document.getElementById('journalStatus').textContent='Check the weight and water values.';return}
- const has=w!==''||water!==''||entry.run||entry.weights||entry.alcohol||entry.notes!=='';
+ const has=w!==''||water!==''||steps!==''||entry.run||entry.weights||entry.alcohol||entry.notes!=='';
  const button=document.getElementById('journalSave');button.disabled=true;document.getElementById('journalStatus').textContent='Saving...';
  try{await calendars.journal.ref.child(String(day)).set(has?entry:null);closeTracker('journal')}catch(error){document.getElementById('journalStatus').textContent=error.message}finally{button.disabled=false}
 }
