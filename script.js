@@ -23,10 +23,10 @@ $('loginForm').addEventListener('submit',async event=>{
   catch(error){$('loginMessage').textContent='Unable to sign in: '+error.message}
 });
 auth.onAuthStateChanged(user=>{
-  if(!user){show('login');return}
-  if(!people.has(user.uid)){show('holding');return}
+  if(!user){trackerSignIn(null);show('login');return}
+  if(!people.has(user.uid)){trackerSignIn(null);show('holding');return}
   $('welcome').textContent='Hello '+people.get(user.uid);
-  $('loginMessage').textContent='';show('app');loadCalendar();
+  $('loginMessage').textContent='';show('app');loadCalendar();trackerSignIn(user);
   // Only Paul will see the future personal journal tab.
   const journalButton=document.querySelector('[data-section="journalSection"]');
   if(journalButton)journalButton.hidden=user.uid!=='1a1VZnMgcMMAP69aOS37Kj2yo8u2';
