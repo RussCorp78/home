@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Our Home | Firebase Test</title>
+<link href="style.css" rel="stylesheet"/>
+<!-- =====================================================
+Sharpie Font
+===================================================== -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&amp;display=swap" rel="stylesheet"/>
+<!-- =====================================================
+SUPABASE LINK
+===================================================== -->
+
+<script> window.addEventListener('load', function() {
+                                     window.scrollTo(0, 0);
+        });
+    </script>
+<link href="../logo.png" rel="icon" type="image/png"/>
+</head>
+<body>
+<!-- =====================================================
+LOGIN SCREEN
+===================================================== -->
+<section class="screen" id="loginScreen">
+<div class="login-box">
+<h1>Our Home</h1>
+<p class="subtitle"> Private Russell family dashboard </p>
+<form id="loginForm">
+<label for="email">Email</label>
+<input autocomplete="email" id="email" required="" type="email"/>
+<label for="password">Password</label>
+<input autocomplete="current-password" id="password" required="" type="password"/>
+<button type="submit"> Sign in </button>
+</form>
+<p class="message" id="loginMessage"></p>
+</div>
+</section>
+<!-- =====================================================
+HOLDING SCREEN
+===================================================== -->
+<section class="screen hidden" id="holdingScreen">
+<div class="holding-box">
+<div class="lock">🔒</div>
+<h1>Private</h1>
+<p>
+            This account isn't authorised to use
+            this family dashboard.
+            </p>
+<button id="holdingSignOut"> Sign out </button>
+</div>
+</section>
+<!-- =====================================================
+MAIN APP
+===================================================== -->
+<main class="hidden" id="appScreen">
+<header class="app-header">
+<div id="welcome"></div>
+<div class="header-actions">
+
+<button id="signOut" type="button"> ➡️ </button>
+</div>
+</header>
+
+<!-- =====================================================
+NAVIGATION
+===================================================== -->
+<nav class="nav-bar">
+<button class="nav-button" data-section="todosSection"> ✅ </button>
+<button class="nav-button" data-section="shoppingSection"> 🛒 </button>
+<button class="nav-button" data-section="calendarSection"> 📅 </button>
+<button class="nav-button" data-section="recipeSection">🍴</button>
+<button class="nav-button" data-section="photoSection">📷</button>
+<button class="nav-button" data-section="fitnessSection" type="button">🏃 Fitness</button><button class="nav-button" data-section="journalSection" type="button">📖 Journal</button></nav>
+<!-- =================================================
+TODO SECTION
+================================================= -->
+<section class="app-section" id="todosSection"><h2>To Do</h2><p class="migration-note">This section is temporarily disabled in the Firebase test copy. Your existing information remains in Supabase and has not been changed.</p></section>
+<!-- =================================================
+SHOPPING LIST SECTION
+================================================= -->
+<section class="app-section hidden" id="shoppingSection"><h2>Shopping List</h2><p class="migration-note">This section is temporarily disabled in the Firebase test copy. Your existing information remains in Supabase and has not been changed.</p></section>
+<!-- =================================================
+CALENDAR SECTION
+================================================= -->
+<section class="app-section hidden" id="calendarSection">
+<div class="section-header">
+<h2>Calendar</h2>
+<div class="calendar-controls">
+<select id="calendarRangeSelect">
+<option value="7">Next 7 Days</option>
+<option selected="" value="14">Next 14 Days</option>
+<option value="28">Next 28 Days</option>
+</select>
+<button id="refreshCalendar">Refresh</button>
+</div> </div>
+<!-- TODAY'S EVENTS -->
+<div class="calendar-group">
+<h3>Today</h3>
+<div class="calendar-sublist" id="calendarTodayList"></div>
+</div>
+<!-- UPCOMING EVENTS -->
+<div class="calendar-group">
+<h3>Upcoming (Next 7 Days)</h3>
+<div class="calendar-sublist" id="calendarUpcomingList"></div>
+</div>
+</section>
+<!-- =================================================
+RECIPE SECTION
+================================================= -->
+<section class="app-section hidden" id="recipeSection"><h2>Recipes</h2><p class="migration-note">This section is temporarily disabled in the Firebase test copy. Your existing information remains in Supabase and has not been changed.</p></section>
+<!-- =================================================
+PHOTO SECTION
+================================================= -->
+<section class="app-section hidden" id="photoSection"><h2>Photographs</h2><p class="migration-note">This section is temporarily disabled in the Firebase test copy. Your existing information remains in Supabase and has not been changed.</p></section>
+<section class="app-section hidden" id="fitnessSection"><h2>Family Fitness</h2><p class="migration-note">Your family fitness calendar will be integrated in the next stage.</p></section><section class="app-section hidden" id="journalSection"><h2>Personal Journal</h2><p class="migration-note">Your private journal will be integrated in the next stage.</p></section></main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="script.js"></script></body>
+</html>
